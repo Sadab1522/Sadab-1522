@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio – Sadab</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+body.dark {
+    background: #0d1117;
+    color: #e6edf3;
+}
+
+body.dark nav {
+    background: #161b22;
+}
+
+body.dark .cell,
+body.dark .project-card {
+    background: #1f242d;
+    color: #e6edf3;
+}
+
+body.dark a { color: #58a6ff; }
+
+body {
+            background: #f5f7fa;
+            color: #222;
+        }
+
+        nav {
+            width: 100%;
+            padding: 20px 60px;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        nav .left a {
+            font-size: 26px;
+            font-weight: 700;
+            text-decoration: none;
+            color: #0077ff;
+        }
+
+        nav .right a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            padding: 8px 14px;
+            border-radius: 8px;
+        }
+
+        nav .right a:hover,
+        nav .right a.active {
+            background: #0077ff;
+            color: #fff;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 80px 60px;
+            background: linear-gradient(120deg, #eef3ff, #ffffff);
+        }
+
+        .hero-section .text {
+            max-width: 55%;
+        }
+
+        .hero-section h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #003b8d;
+        }
+
+        .hero-section p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            background: #0077ff;
+            padding: 10px 18px;
+            color: #fff;
+            margin-right: 15px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .links a:hover {
+            background: #005fcc;
+        }
+
+        .headshot img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            border: 5px solid #fff;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            padding: 70px 60px;
+            text-align: center;
+        }
+
+        .skills-section h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+            color: #003b8d;
+        }
+
+        .skills-section .text {
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .cells {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .cell {
+            width: 150px;
+            height: 150px;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .cell:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .cell img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 10px;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 70px 60px;
+            background: #eef3ff;
+        }
+
+        .projects h2 {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 40px;
+            color: #003b8d;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .project-card img {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .project-card h3 {
+            margin-bottom: 10px;
+            color: #003b8d;
+        }
+
+        .project-card p {
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .project-card a {
+            text-decoration: none;
+            color: #0077ff;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 70px 60px;
+        }
+
+        .contact-section h2 {
+            font-size: 38px;
+            margin-bottom: 20px;
+            color: #003b8d;
+        }
+
+        .group {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        form {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        form input,
+        form textarea {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        form button {
+            padding: 12px;
+            background: #0077ff;
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        form button:hover {
+            background: #005fcc;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #003b8d;
+            color: #fff;
+            margin-top: 40px;
+        }
+    </style>
+    <!-- AOS Scroll Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="left"><a href="#">My Portfolio</a></div>
+        <div class="right">
+            <a href="#" class="active"><i class="fa-solid fa-code"></i> Skills</a>
+            <a href="#projects"><i class="fa-solid fa-pen"></i> Projects</a>
+            <a href="#contact"><i class="fa-solid fa-address-book"></i> Contact</a>
+        </div>
+        <button id="themeToggle" style="padding:8px 15px;border:none;border-radius:8px;background:#0077ff;color:#fff;cursor:pointer;margin-left:20px;">Toggle Theme</button>
+</nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" data-aos="fade-right">
+        <div class="text">
+            <h2>Hi, I'm Sadab.</h2>
+            <p>I’m a passionate Computer Science student exploring Machine Learning, AI, and Software Development. I love solving real-world problems using intelligent algorithms and modern development tools.
+                My notable project is a full ML-based Diabetes Prediction Web Application built using Python, Flask, HTML, SVM, KNN, Logistic Regression, Random Forest, and Deep Learning.
+            </p>
+            <div class="links">
+                <a href="https://github.com/Sadab1522" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+                <a href="https://www.linkedin.com/in/taznim-sadab/" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                <a href="#" target="_blank"><i class="fa-solid fa-envelope"></i> Email</a>
+            </div>
+        </div>
+        <div class="headshot">
+            <img src="images/sadab.jpg" alt="Sadab Photo" />
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills-section" data-aos="fade-up" id="skills">
+        <h2>Skills</h2>
+        <div class="text">I work with frontend tools (HTML, CSS, JavaScript, React) and backend technologies (Python, Flask). I build and deploy ML models including SVM, KNN, Logistic Regression, Random Forest, and Deep Learning. I am also familiar with Git, Heroku, and AWS.</div>
+
+        <div class="cells">
+            <div class="cell"><img src="images/html-logo.webp" /><span>HTML</span></div>
+            <div class="cell"><img src="images/css-logo.webp" /><span>CSS</span></div>
+            <div class="cell"><img src="images/javascript-logo.webp" /><span>JavaScript</span></div>
+            <div class="cell"><img src="images/react-logo.webp" /><span>ReactJS</span></div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" data-aos="zoom-in" id="projects">
+        <h2>Projects</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <img src="images/diabetes.jpg" />
+                <h3>Diabetes Prediction System</h3>
+                <p>Machine Learning project using SVM, KNN, Logistic Regression, Random Forest & Deep Learning. Deployed using Python Flask + HTML.</p>
+                <a href="#" target="_blank">View Project →</a>
+            </div>
+
+            <div class="project-card">
+                <img src="images/webapp.jpg" />
+                <h3>Responsive Portfolio Website</h3>
+                <p>A fully responsive personal portfolio website using HTML, CSS, and JavaScript with smooth UI.</p>
+                <a href="#" target="_blank">View Project →</a>
+            </div>
+
+            <div class="project-card">
+                <img src="images/data.jpg" />
+                <h3>Data Visualization Dashboard</h3>
+                <p>Interactive dashboard created using Python libraries to visualize data insights and trends.</p>
+                <a href="#" target="_blank">View Project →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" data-aos="fade-left" id="contact">
+        <h2>Contact</h2>
+        <div class="group">
+            <div class="text">Have a question or want to collaborate? Feel free to send a message — I'll get back to you as soon as possible!</div>
+            <form>
+                <label>Name</label>
+                <input type="text" placeholder="Your name" />
+                <label>Email</label>
+                <input type="email" placeholder="Your email" />
+                <label>Message</label>
+                <textarea rows="8" placeholder="Your message..."></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 My Portfolio. All Rights Reserved.</p>
+    </footer>
+    <!-- AOS & Theme Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({duration: 800});
+
+        const toggleBtn = document.getElementById('themeToggle');
+        const body = document.body;
+        toggleBtn.addEventListener('click', ()=>{
+            body.classList.toggle('dark');
+        });
+    </script>
+
+    <!-- Extended JavaScript Functions -->
+    <script>
+        // Smooth scroll for navbar links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const target = this.getAttribute('href');
+                if(target.startsWith('#')){
+                    e.preventDefault();
+                    document.querySelector(target).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Contact form validation
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function(e){
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if(name === '' || email === '' || message === ''){
+                alert('Please fill out all fields before submitting.');
+                return;
+            }
+
+            if(!email.includes('@') || !email.includes('.')){
+                alert('Please enter a valid email address.');
+                return;
+            }
+
+            alert('Your message has been sent successfully!');
+            form.reset();
+        });
+
+        // Hover animation for skill cells
+        const skillCells = document.querySelectorAll('.cell');
+        skillCells.forEach(cell => {
+            cell.addEventListener('mouseover', ()=>{
+                cell.style.transform = 'scale(1.05)';
+                cell.style.transition = '0.3s';
+            });
+            cell.addEventListener('mouseout', ()=>{
+                cell.style.transform = 'scale(1)';
+            });
+        });
+
+        // Hero text typing animation
+        const textElement = document.querySelector('.hero-section h2');
+        const text = "Hi, I'm Sadab.";
+        let index = 0;
+
+        function typeEffect(){
+            if(index < text.length){
+                textElement.innerHTML = text.substring(0, index + 1);
+                index++;
+                setTimeout(typeEffect, 120);
+            }
+        }
+        typeEffect();
+
+    </script>
+
+    <!-- EXTRA JAVASCRIPT FEATURES ADDED BELOW -->
+    <script>
+        /* -----------------------------
+           1. Animated Skill Bars
+        ----------------------------- */
+        const skillSection = document.querySelector('.skills-section');
+        const skillBarsCreated = false;
+
+        const skillData = [
+            { name: 'HTML', level: 90 },
+            { name: 'CSS', level: 85 },
+            { name: 'JavaScript', level: 80 },
+            { name: 'ReactJS', level: 75 }
+        ];
+
+        function createSkillBars(){
+            const container = document.createElement('div');
+            container.classList.add('skill-bars');
+
+            skillData.forEach(skill => {
+                const barWrapper = document.createElement('div');
+                barWrapper.classList.add('bar-wrapper');
+
+                const label = document.createElement('span');
+                label.textContent = skill.name;
+
+                const bar = document.createElement('div');
+                bar.classList.add('bar');
+                bar.style.width = '0%';
+                bar.setAttribute('data-level', skill.level);
+
+                barWrapper.appendChild(label);
+                barWrapper.appendChild(bar);
+                container.appendChild(barWrapper);
+            });
+
+            skillSection.appendChild(container);
+        }
+
+        window.addEventListener('scroll', () => {
+            const rect = skillSection.getBoundingClientRect();
+            if(rect.top < window.innerHeight - 100){
+                document.querySelectorAll('.bar').forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-level') + '%';
+                });
+            }
+        });
+
+        createSkillBars();
+
+        /* -----------------------------
+           2. Image Slider
+        ----------------------------- */
+        const sliderImages = [
+            'images/slide1.jpg',
+            'images/slide2.jpg',
+            'images/slide3.jpg'
+        ];
+        let sliderIndex = 0;
+
+        function changeSlide(){
+            const slider = document.getElementById('image-slider');
+            slider.src = sliderImages[sliderIndex];
+            sliderIndex = (sliderIndex + 1) % sliderImages.length;
+        }
+        setInterval(changeSlide, 2500);
+
+        /* -----------------------------
+           3. Voice Greeting
+        ----------------------------- */
+        function playGreeting(){
+            const msg = new SpeechSynthesisUtterance("Hello, welcome to my portfolio! I am Sadab, a Computer Science student");
+            msg.rate = 1;
+            msg.pitch = 1;
+            speechSynthesis.speak(msg);
+        }
+
+        /* -----------------------------
+           4. Scroll Progress Bar
+        ----------------------------- */
+        const progressBar = document.createElement('div');
+        progressBar.style.position = 'fixed';
+        progressBar.style.top = '0';
+        progressBar.style.left = '0';
+        progressBar.style.height = '5px';
+        progressBar.style.background = '#0077ff';
+        progressBar.style.zIndex = '9999';
+        document.body.appendChild(progressBar);
+
+        window.addEventListener('scroll', ()=>{
+            const scrollTop = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = (scrollTop / height) * 100;
+            progressBar.style.width = progress + '%';
+        });
+
+        /* -----------------------------
+           5. Particle Background
+        ----------------------------- */
+        const canvas = document.createElement('canvas');
+        canvas.id = 'particles';
+        document.body.prepend(canvas);
+
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const totalParticles = 60;
+
+        class Particle{
+            constructor(){
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+            }
+            update(){
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if(this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if(this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw(){
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = '#0077ff';
+                ctx.fill();
+            }
+        }
+
+        function initParticles(){
+            for(let i=0; i<totalParticles; i++){
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles(){
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+    </script>
+</body>
+</html>
